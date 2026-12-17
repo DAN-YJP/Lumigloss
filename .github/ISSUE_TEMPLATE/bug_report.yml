@@ -1,0 +1,52 @@
+name: 问题反馈 / Bug report
+description: Lumigloss 出现了问题 / Something isn't working
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！附上日志能大大加快定位。Thanks for reporting — attaching the log helps a lot.
+        日志 / Log：macOS `~/Library/Application Support/Lumigloss/lumigloss.log` · Windows `%APPDATA%\Lumigloss\lumigloss.log`
+  - type: dropdown
+    id: feature
+    attributes:
+      label: 哪个功能 / Which feature
+      options:
+        - 划词翻译 / Select-to-translate
+        - 截图翻译 / Screenshot translate
+        - 公式识别 / Formula → LaTeX
+        - 截图标注 / Screenshot & annotate
+        - 模型下载 / Model download
+        - 权限 / Permissions (macOS)
+        - 安装 / Installation
+        - 其它 / Other
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: 发生了什么 / What happened
+      description: 操作步骤、期望结果和实际结果；在哪个程序里出现（例如 Adobe Acrobat、Chrome、WPS）。Steps, expected vs. actual, and the app you were using.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Lumigloss 版本 / Lumigloss version
+      description: 「设置 → 关于」/ Settings → About
+      placeholder: "3.6.0"
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: 系统 / OS
+      placeholder: "macOS 27.3 (M2) / Windows 11 24H2"
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: 日志 / Log
+      description: 把 lumigloss.log 拖进来，或粘贴最后几十行。Drag lumigloss.log here, or paste the last lines.
+      render: text

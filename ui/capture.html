@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>Lumigloss 截图</title>
+  <link rel="stylesheet" href="capture.css">
+</head>
+<body>
+  <canvas id="view"></canvas>
+  <div id="hint"></div>
+  <div id="loupe"><canvas id="loupe-c" width="304" height="224"></canvas><div id="loupe-info"></div></div>
+  <div id="size"></div>
+  <div id="bar">
+    <button data-tool="pen" title="画笔（P）"></button>
+    <button data-tool="cover" title="白色覆盖（W）：拖出矩形，用纯白完全遮住"></button>
+    <i></i>
+    <button data-act="undo" title="撤销（⌘Z）"></button>
+    <i></i>
+    <button data-act="cancel" title="取消（Esc）"></button>
+    <button data-act="save" title="保存到电脑（⌘S）"></button>
+    <button data-act="copy" title="复制到剪贴板（⌘C）"></button>
+  </div>
+  <div id="sub"></div>
+  <script src="capture.js"></script>
+</body>
+</html>

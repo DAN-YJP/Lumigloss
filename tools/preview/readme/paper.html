@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- README 截图用的背景：浏览器里打开的一篇论文（虚构的匿名投稿），摘要处于选中状态 -->
+<link rel="stylesheet" href="../../../ui/katex/katex.min.css">
+<script src="../../../ui/katex/katex.min.js"></script>
+<style>
+  html, body { margin: 0; height: 100%; }
+  body { background: #3b3e42; font-family: "Liberation Serif", "Times New Roman", serif; overflow: hidden; }
+  .bar { height: 40px; background: #2a2c2f; color: #c9ccd1; font: 13px "Inter", sans-serif; display: flex; align-items: center; gap: 14px; padding: 0 18px; }
+  .bar b { color: #e8eaed; font-weight: 500; }
+  .bar .sp { flex: 1; }
+  .page { width: 860px; margin: 26px auto; background: #fff; color: #111; padding: 54px 72px 80px; box-shadow: 0 2px 14px rgba(0,0,0,.45); min-height: 1200px; box-sizing: border-box; }
+  h1 { font-size: 25px; text-align: center; margin: 0 0 14px; line-height: 1.25; font-weight: 700; }
+  .authors { text-align: center; font-size: 15px; margin-bottom: 4px; }
+  .mail { text-align: center; font: 13px "Liberation Mono", monospace; color: #333; margin-bottom: 26px; }
+  .abs-h { text-align: center; font-weight: 700; font-size: 15px; margin: 6px 0 8px; }
+  .abs { font-size: 15px; line-height: 1.55; text-align: justify; margin: 0 34px 18px; }
+  .sel { background: #b3d7ff; }
+  h2 { font-size: 17px; margin: 22px 0 8px; }
+  p { font-size: 15px; line-height: 1.55; text-align: justify; margin: 0 0 10px; }
+  .eq { display: flex; align-items: center; margin: 14px 0 16px; font-size: 16px; }
+  .eq .m { flex: 1; text-align: center; }
+  .eq .n { width: 30px; text-align: right; }
+</style>
+</head>
+<body>
+  <div class="bar"><b>2612.04817v1.pdf</b><span>1 / 14</span><span class="sp"></span><span>−</span><span>125%</span><span>+</span></div>
+  <div class="page">
+    <h1>Retrieval-Augmented Decoding for<br>Faithful Language Generation</h1>
+    <div class="authors">Anonymous Authors</div>
+    <div class="mail">{author1, author2}@university.edu</div>
+    <div class="abs-h">Abstract</div>
+    <div class="abs"><span class="sel">Large language models (LLMs) have achieved remarkable performance across a wide range of reasoning tasks. However, they remain prone to hallucination, producing fluent but factually incorrect statements. To address this issue, we propose a retrieval-augmented decoding method that consults external evidence before generating each sentence. Experiments on three benchmarks show that our method reduces the hallucination rate by 38% while keeping inference fast.</span></div>
+    <h2>1&nbsp;&nbsp;Introduction</h2>
+    <p>Transformer-based language models compute contextual representations with self-attention. Given queries <i>Q</i>, keys <i>K</i> and values <i>V</i>, each layer computes</p>
+    <div class="eq"><span class="m" id="eq"></span><span class="n">(1)</span></div>
+    <p>where <i>d<sub>k</sub></i> is the dimension of the keys. While this mechanism scales well with data, it provides no explicit guarantee that generated statements are supported by evidence. Prior work addresses the problem with post-hoc verification [12, 31] or with retrieval at the prompt level [7].</p>
+  </div>
+  <script>
+    katex.render("\\mathrm{Attention}(Q,K,V)=\\mathrm{softmax}\\left(\\frac{QK^{\\top}}{\\sqrt{d_{k}}}\\right)V", document.getElementById("eq"), { displayMode: false });
+  </script>
+</body>
+</html>

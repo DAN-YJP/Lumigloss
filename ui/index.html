@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lumigloss</title>
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="katex/katex.min.css">
+</head>
+<body>
+  <div id="tw">
+    <div class="titlebar" data-tauri-drag-region>
+      <div class="title" data-tauri-drag-region>Lumigloss</div>
+      <button class="icon-btn" id="btn-pin" title="置顶（失去焦点时不自动隐藏）"></button>
+      <button class="icon-btn" id="btn-settings" title="设置"></button>
+      <button class="icon-btn" id="btn-close" title="关闭（Esc）"></button>
+    </div>
+    <div class="card" id="src-card">
+      <textarea id="src" rows="1" spellcheck="false" placeholder="输入文字，回车翻译（⇧ + 回车换行）"></textarea>
+      <div class="src-foot">
+        <span class="info" id="src-info"></span>
+        <button class="icon-btn" id="btn-copy-src" title="复制原文"></button>
+      </div>
+    </div>
+    <div class="langbar">
+      <button class="chip" id="chip-src"></button>
+      <button class="icon-btn" id="btn-swap" title="交换语言"></button>
+      <button class="chip" id="chip-tgt"></button>
+    </div>
+    <div id="results"></div>
+    <div class="card" id="fx-card">
+      <div class="fx-head">
+        <span class="badge fx-badge">∑</span><span class="name">公式识别</span><span class="time" id="fx-time"></span>
+      </div>
+      <div id="fx-preview"></div>
+      <textarea id="fx-src" rows="2" spellcheck="false" placeholder="LaTeX"></textarea>
+      <div class="fx-actions">
+        <button class="btn" data-fmt="raw">复制 LaTeX</button>
+        <button class="btn" data-fmt="inline">复制 $…$</button>
+        <button class="btn" data-fmt="display">复制 $$…$$</button>
+      </div>
+    </div>
+  </div>
+  <script src="katex/katex.min.js"></script>
+  <script src="common.js"></script>
+  <script src="translate.js"></script>
+</body>
+</html>

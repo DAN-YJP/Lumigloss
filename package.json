@@ -1,0 +1,14 @@
+{
+  "name": "lumigloss",
+  "version": "3.6.0",
+  "description": "Lumigloss — 本地划词 / 截图翻译（Tauri 前端构建工具）",
+  "scripts": {
+    "tauri": "tauri"
+  },
+  "author": "The Lumigloss Authors",
+  "license": "GPL-3.0-or-later",
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.12.6"
+  },
+  "private": true
+}

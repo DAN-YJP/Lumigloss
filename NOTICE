@@ -1,0 +1,47 @@
+Lumigloss
+Copyright (C) 2025-2026 The Lumigloss Authors
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later
+version. This program is distributed in the hope that it will be useful, but
+WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License (LICENSE)
+for more details.
+
+ADDITIONAL PERMISSION UNDER GNU GPL VERSION 3 SECTION 7
+
+If you modify this Program, or any covered work, by linking or combining it
+with any of the following libraries (or a modified version of those libraries,
+provided the modification does not concern this Program itself), containing
+parts covered by the terms of their respective licenses, the licensors of this
+Program grant you additional permission to convey the resulting work:
+
+  - CTranslate2 binaries (ctranslate2.dll) as published by the OpenNMT project,
+    including the Intel(R) oneMKL and oneDNN components statically linked into
+    them;
+  - the Intel(R) OpenMP runtime library (libiomp5md.dll / libiomp5);
+  - ONNX Runtime binaries as published by Microsoft;
+  - the Microsoft Visual C++ runtime and the Microsoft Edge WebView2 runtime.
+
+Corresponding Source for a non-source form of such a combination shall not
+include the source code for the parts of those libraries; it shall include the
+source code of this Program. You may extend this exception to your version of
+the Program, but you are not obligated to do so. If you do not wish to do so,
+delete this exception statement from your version.
+
+THIRD-PARTY COMPONENTS
+
+This product includes software developed by third parties, including LiteParse
+(github.com/run-llama/liteparse, Apache License 2.0), CTranslate2 (MIT), Tauri
+(MIT / Apache-2.0), KaTeX (MIT), and others. See THIRD_PARTY_NOTICES.md and the
+licenses/ directory for the full list and license texts.
+
+Machine-learning models used by this product are NOT covered by the GNU GPL of
+this product. Each model is governed by its own license, listed in
+THIRD_PARTY_NOTICES.md. In particular, OCRia-nano is licensed by LlamaIndex,
+Inc. under the OCRia-nano Model License, which restricts commercial use; it is
+not distributed with this product and is only downloaded after the user accepts
+that license. PLaMo 3 Translate (Built with PLaMo) is licensed by Preferred
+Networks, Inc. under the PLaMo Community License; it is downloaded from
+Preferred Networks' own repository at the user's request.

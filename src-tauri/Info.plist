@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <!-- 菜单栏应用，不显示在程序坞 -->
+  <key>LSUIElement</key>
+  <true/>
+  <key>NSAppleEventsUsageDescription</key>
+  <string>Lumigloss 需要模拟复制操作来获取选中的文字。</string>
+  <key>NSScreenCaptureUsageDescription</key>
+  <string>Lumigloss 需要录屏权限来截取屏幕上的文字进行翻译。</string>
+  <key>CFBundleDevelopmentRegion</key>
+  <string>zh_CN</string>
+</dict>
+</plist>

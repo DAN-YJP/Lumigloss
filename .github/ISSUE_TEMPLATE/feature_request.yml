@@ -1,0 +1,17 @@
+name: 功能建议 / Feature request
+description: 希望 Lumigloss 增加或改进什么 / Suggest an idea
+labels: [enhancement]
+body:
+  - type: textarea
+    id: scenario
+    attributes:
+      label: 使用场景 / Your scenario
+      description: 你在做什么时遇到了不便？例如「读 arXiv 论文时……」。What were you trying to do?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: 希望的做法 / What you'd like
+    validations:
+      required: true

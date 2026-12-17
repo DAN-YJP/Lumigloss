@@ -1,0 +1,45 @@
+# 在 GitHub 的 Apple 芯片 macOS 机器上构建 Lumigloss.dmg。
+# 推送到 GitHub 后，在 Actions 页面手动运行（或推送 v* 标签），完成后在运行记录里下载 Lumigloss-dmg。
+name: build-macos
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  dmg:
+    runs-on: macos-14   # Apple M1
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+      - name: Cache models and llama-server
+        uses: actions/cache@v4
+        with:
+          path: |
+            src-tauri/resources/models
+            src-tauri/engine
+            src-tauri/frameworks
+          # v3：OCRia-nano 不再打包、模型改为校验 SHA-256，换新的缓存键避免带入旧文件
+          key: lumigloss-resources-v3
+      - name: Build
+        run: scripts/build-macos.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Lumigloss-dmg
+          path: |
+            dist/*.dmg
+            dist/*.sha256
+          compression-level: 0

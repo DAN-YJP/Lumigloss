@@ -1,0 +1,85 @@
+[package]
+name = "lumigloss"
+version = "3.6.0"
+description = "Lumigloss — 极简本地划词 / 截图翻译"
+authors = ["Lumigloss contributors"]
+license = "GPL-3.0-or-later"
+edition = "2021"
+publish = false
+rust-version = "1.88"
+
+[lib]
+name = "lumigloss_lib"
+crate-type = ["rlib"]  # 只做桌面版：不需要移动端用的 staticlib / cdylib（也省编译时间）
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[features]
+default = ["quickmt"]
+# QuickMT 基础翻译模型（CTranslate2，源码编译，macOS / Linux）。关掉它可以在没有 C++ 工具链的机器上做类型检查
+quickmt = ["dep:ct2rs"]
+# Windows：运行时加载官方 ctranslate2.dll（Intel MKL + oneDNN，x86 上比源码编译的 ruy 后端快 5 倍以上）
+# 通过 ct2shim 桥接；Linux 上也可以打开它，用 PyPI 轮子里的 libctranslate2 做测试
+ct2dyn = ["dep:sentencepiece", "dep:libloading"]
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "macos-private-api", "image-png"] }
+tauri-plugin-global-shortcut = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+regex = "1"
+anyhow = "1"
+log = "0.4"
+dirs = "6"
+libc = "0.2"
+# PP-OCRv5：ONNX Runtime 动态加载（随包附带 libonnxruntime），前后处理纯 Rust
+ort = { version = "=2.0.0-rc.15", default-features = false, features = ["load-dynamic", "std", "api-24"] }
+thiserror = "2"
+image = { version = "0.25", default-features = false, features = ["png"] }
+sentencepiece = { version = "0.14", optional = true }
+libloading = { version = "0.9", optional = true }
+# 模型下载后的 SHA-256 校验
+sha2 = "0.10"
+# llama-server 访问密钥（系统随机数）
+getrandom = "0.3"
+# OCRia-nano-1 的从右到左文字（阿拉伯文、希伯来文）重排
+unicode-bidi = "0.3"
+
+# CTranslate2：macOS 上用 Apple Accelerate（AMX）+ ruy（int8），其它平台只用 ruy
+[target.'cfg(target_os = "macos")'.dependencies]
+ct2rs = { version = "0.11", default-features = false, features = ["sentencepiece", "ruy", "accelerate"], optional = true }
+objc2 = "0.6"
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSString", "NSArray", "NSURL", "NSDictionary", "NSError", "NSData", "NSGeometry", "objc2-core-foundation"] }
+objc2-app-kit = { version = "0.3", default-features = false, features = [
+    "std", "libc", "NSPasteboard", "NSScreen", "objc2-core-foundation",
+    # 权限拖拽助手：把 Lumigloss.app 拖进系统设置的权限列表
+    "NSApplication", "NSResponder", "NSView", "NSWindow", "NSEvent", "NSGraphicsContext", "NSDragging", "NSDraggingItem",
+    "NSDraggingSession", "NSImage", "NSWorkspace", "NSRunningApplication",
+] }
+objc2-vision = { version = "0.3", default-features = false, features = ["std", "VNRequest", "VNRecognizeTextRequest", "VNRequestHandler", "VNObservation", "VNTypes", "objc2-core-foundation"] }
+objc2-core-foundation = { version = "0.3", default-features = false, features = ["std", "CFCGTypes"] }
+core-graphics = "0.25"
+core-foundation = "0.10"
+accessibility-sys = "0.2"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+ct2rs = { version = "0.11", default-features = false, features = ["sentencepiece", "ruy"], optional = true }
+
+# Windows：截图（GDI）、剪贴板、UI Automation 取词、模拟按键、Job Object
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.62", features = [
+    "Win32_Foundation", "Win32_Graphics_Gdi", "Win32_Graphics_Dwm", "Win32_UI_WindowsAndMessaging",
+    "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_HiDpi", "Win32_System_DataExchange", "Win32_System_Memory",
+    "Win32_System_Ole", "Win32_System_Com", "Win32_UI_Accessibility", "Win32_System_Threading",
+    "Win32_System_JobObjects", "Win32_System_SystemInformation", "Win32_System_Registry", "Win32_Security",
+    "Win32_System_Variant", "Win32_System_SystemServices", "Win32_Storage_FileSystem", "Win32_Globalization",
+    "Win32_UI_Shell", "Win32_UI_Shell_Common",
+] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"

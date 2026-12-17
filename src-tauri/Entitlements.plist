@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <!-- Lumigloss 在运行时加载随 App 附带的 libonnxruntime.dylib、libpdfium.dylib（ad-hoc 签名）：
+       关闭库校验，否则 macOS 会拒绝加载（dlopen failed） -->
+  <key>com.apple.security.cs.disable-library-validation</key>
+  <true/>
+</dict>
+</plist>

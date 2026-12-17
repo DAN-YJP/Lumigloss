@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>添加 Lumigloss</title>
+  <!-- 权限引导浮窗（交互参考 Orca，MIT）：贴在系统设置窗口右下角，说明怎样把 Lumigloss 手动加进「辅助功能」/「屏幕录制」列表。
+       macOS 27 起新应用不会自动出现在列表里，拖入也不被接受，只能点列表下方的「＋」选择 Lumigloss.app。 -->
+  <style>
+    :root {
+      --bg: rgba(240, 240, 240, 0.98); --card: rgba(253, 253, 253, 0.98); --border: rgba(0, 0, 0, 0.14);
+      --text: #1d1d1f; --text2: rgba(60, 60, 67, 0.62); --accent: #007aff; --ok: #1f9d3a;
+      color-scheme: light dark;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: rgba(51, 51, 51, 0.98); --card: rgba(64, 64, 64, 0.98); --border: rgba(255, 255, 255, 0.22);
+              --text: #f5f5f7; --text2: rgba(235, 235, 245, 0.6); --accent: #0a84ff; --ok: #30d158; }
+    }
+    html, body { margin: 0; height: 100%; background: transparent; overflow: hidden;
+      font: 12px/1.4 -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; -webkit-user-select: none; user-select: none; cursor: default; }
+    #box { position: absolute; inset: 0; box-sizing: border-box; background: var(--bg); border: 1px solid var(--border);
+      border-radius: 14px; padding: 10px 14px 12px; display: flex; flex-direction: column; gap: 7px; }
+    #top { display: flex; align-items: center; gap: 8px; }
+    #top img { width: 20px; height: 20px; }
+    #close { width: 18px; height: 18px; border: 0; padding: 0; background: none; color: var(--text2); display: grid; place-items: center; border-radius: 50%; }
+    #close:hover { background: rgba(127, 127, 127, 0.18); }
+    #title { flex: 1; font-weight: 600; font-size: 13px; color: var(--text); }
+    ol { margin: 0; padding: 0; list-style: none; counter-reset: s; display: flex; flex-direction: column; gap: 5px; }
+    li { counter-increment: s; display: flex; gap: 8px; color: var(--text); }
+    li::before { content: counter(s); flex: none; width: 16px; height: 16px; border-radius: 50%; background: var(--accent); color: #fff;
+      font-size: 10px; font-weight: 700; display: grid; place-items: center; margin-top: 1px; }
+    kbd { font: 600 11px -apple-system, sans-serif; padding: 0 4px; border: 1px solid var(--border); border-radius: 4px; background: var(--card); }
+    .plus { display: inline-grid; place-items: center; width: 15px; height: 15px; border: 1px solid var(--border); border-radius: 4px;
+      background: var(--card); font-weight: 700; line-height: 1; vertical-align: -2px; }
+    #path { display: flex; align-items: center; gap: 8px; margin-left: 24px; padding: 5px 6px 5px 10px; border: 1px solid var(--border);
+      border-radius: 8px; background: var(--card); }
+    #path code { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text2);
+      font: 11px ui-monospace, SFMono-Regular, Menlo, monospace; }
+    #copy { border: 0; border-radius: 6px; padding: 3px 10px; background: var(--accent); color: #fff; font: 600 11px -apple-system, sans-serif; }
+    #copy.done { background: var(--ok); }
+    .sub { color: var(--text2); }
+  </style>
+</head>
+<body>
+  <div id="box">
+    <div id="top">
+      <button id="close" title="关闭"><svg width="10" height="10" viewBox="0 0 10 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7"/></svg></button>
+      <img src="icon.png" alt="" draggable="false">
+      <div id="title"></div>
+    </div>
+    <ol>
+      <li><span>点击列表下方的 <span class="plus">+</span> 号（可能需要输入密码或触控 ID）</span></li>
+      <li><span>在弹出窗口中选择「应用程序 → <b>Lumigloss</b>」，点「打开」<br>
+        <span class="sub">找不到时按 <kbd>⌘</kbd><kbd>⇧</kbd><kbd>G</kbd>，粘贴下面的路径后回车</span></span></li>
+    </ol>
+    <div id="path"><code id="path-text">/Applications/Lumigloss.app</code><button id="copy">复制路径</button></div>
+    <ol start="3" style="counter-reset: s 2"><li><span id="last"></span></li></ol>
+  </div>
+  <script>
+    "use strict";
+    const T = window.__TAURI__;
+    const invoke = (c, a = {}) => T.core.invoke(c, a);
+    const KINDS = {
+      accessibility: ["在「辅助功能」中添加 Lumigloss", "打开 Lumigloss 右侧的开关，授权后这个提示会自动关闭"],
+      screen: ["在「屏幕录制」中添加 Lumigloss", "打开 Lumigloss 的开关；系统提示时点「退出并重新打开」"],
+    };
+    const setKind = (k) => {
+      const [title, last] = KINDS[k] || KINDS.accessibility;
+      document.getElementById("title").textContent = title;
+      document.getElementById("last").textContent = last;
+    };
+    setKind(new URLSearchParams(location.search).get("kind"));
+    T.event.listen("perm-kind", (e) => setKind(e.payload));
+    // 显示正在运行的 Lumigloss.app 的实际路径
+    invoke("get_state").then((st) => { if (st && st.appPath) document.getElementById("path-text").textContent = st.appPath; }).catch(() => {});
+    document.getElementById("close").onclick = () => invoke("perm_drag_close");
+    const copy = document.getElementById("copy");
+    copy.onclick = async () => {
+      const p = await invoke("perm_copy_path");
+      if (p) document.getElementById("path-text").textContent = p;
+      copy.textContent = p ? "已复制" : "复制失败";
+      copy.classList.toggle("done", !!p);
+      setTimeout(() => { copy.textContent = "复制路径"; copy.classList.remove("done"); }, 2000);
+    };
+  </script>
+</body>
+</html>

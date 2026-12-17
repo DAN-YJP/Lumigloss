@@ -1,0 +1,33 @@
+Lumigloss 许可条款
+==================
+
+1. Lumigloss 本身
+
+Lumigloss 是自由软件，以 GNU 通用公共许可证第 3 版或（由你选择）任何更新版本（GPL-3.0-or-later）授权，
+全文见安装目录 resources\licenses\LICENSE.txt；附加的链接许可见 NOTICE.txt。
+本软件按“原样”提供，不附带任何担保。你可以在 GitHub 上获取完整源代码。
+
+2. 随附的第三方组件
+
+本安装程序附带若干第三方组件，它们各自保留原来的许可证，详见 resources\licenses\THIRD_PARTY_NOTICES.md。其中：
+
+- ONNX Runtime（Microsoft，MIT）、CTranslate2（OpenNMT，MIT）、llama.cpp（MIT）、Tauri（MIT / Apache-2.0）、
+  PP-OCRv5 模型（Apache-2.0）、Pix2Text MFR 公式识别模型（MIT）、KaTeX（MIT）、Inter / 思源黑体字体（SIL OFL 1.1）等。
+
+- Intel 组件：libiomp5md.dll（Intel OpenMP 运行库，按 Intel End User License Agreement for Developer Tools 作为
+  可再分发组件提供）以及 ctranslate2.dll 中包含的 Intel oneMKL（Intel Simplified Software License）。
+  安装和使用本软件即表示你同意：
+    * 不对上述 Intel 组件进行逆向工程、反编译或反汇编，也不修改或改变其运行；
+    * 上述 Intel 组件只作为 Lumigloss 的一部分使用；
+    * Intel 及其供应商的名称不得用于为衍生产品背书或推广。
+  Intel 的许可条款全文见 resources\licenses\Intel-*.txt。
+
+3. 模型
+
+翻译模型（QuickMT：CC BY 4.0；PLaMo 3 Translate：PLaMo Community License，Built with PLaMo）和可选的 OCRia-nano 文字识别模型
+（OCRia-nano Model License，有商业使用限制）不包含在本安装程序中。你在软件里下载这些模型时，需要遵守各自的许可证。
+
+4. 系统组件
+
+本软件需要 Microsoft Visual C++ 2015–2022 运行库（x64）和 Microsoft Edge WebView2 运行时。它们不包含在本安装程序中，
+需要时请从微软官方网站获取，并遵守微软的许可条款。
